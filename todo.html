@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Todo List</title>
+    <style>
+        body{
+            background-color: bisque;
+            padding: 10%;
+            text-align: center;
+        }
+        button{
+            padding: 5px;
+            border-radius: 10px;
+            background-color: aqua;
+            color: black;
+        }
+        input{
+            width: 25%;
+            border-radius: 10px;
+            padding: 5px;
+            height: 5%;
+        }
+    </style>
+
+
+
+
+</head>
+<body>
+    <h1>Todo List</h1>
+    <input id="input" placeholder="Enter valid text">
+<button onclick="add()">Add text</button>
+<ul id="list-container">
+    
+    
+
+</ul>
+<script>
+    var listcontainer=document.getElementById('list-container')
+    var input=document.getElementById('input')
+    function add(){
+        var listitem=document.createElement("li")
+        listitem.innerHTML=input.value + "<button onclick='deleteitem(event)'>Delete</button>"
+        listcontainer.append(listitem)
+    }
+    function deleteitem(event){
+        event.target.parentElement.remove()
+    }
+
+</script>
+   
+</body>
+
+
